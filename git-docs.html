@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Git Basic Commands Documentation</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #0f172a;
+            color: #f1f5f9;
+            margin: 0;
+            padding: 0;
+        }
+
+        header {
+            background: #1e293b;
+            padding: 20px;
+            text-align: center;
+            font-size: 24px;
+            font-weight: bold;
+            letter-spacing: 1px;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1000px;
+            margin: 30px auto;
+        }
+
+        .card {
+            background: #1e293b;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+        }
+
+        .command-box {
+            background: #0f172a;
+            padding: 12px;
+            border-radius: 6px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-family: monospace;
+            font-size: 14px;
+            overflow-x: auto;
+        }
+
+        button {
+            background: #3b82f6;
+            border: none;
+            padding: 6px 12px;
+            color: white;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: 0.3s;
+            font-size: 12px;
+        }
+
+        button:hover {
+            background: #2563eb;
+        }
+
+        h2 {
+            margin-top: 0;
+            color: #38bdf8;
+        }
+
+        p {
+            line-height: 1.6;
+            font-size: 14px;
+            color: #cbd5e1;
+        }
+
+        footer {
+            text-align: center;
+            padding: 20px;
+            font-size: 12px;
+            color: #94a3b8;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    Git Basic Commands Documentation
+</header>
+
+<div class="container">
+
+    <!-- git status -->
+    <div class="card">
+        <h2>1. git status</h2>
+        <p>
+            Shows the current state of your repository.
+            It tells you:
+            <br>• Which files are modified
+            <br>• Which files are staged
+            <br>• Which files are untracked
+        </p>
+        <div class="command-box">
+            <span id="cmd1">git status</span>
+            <button onclick="copyCommand('cmd1')">Copy</button>
+        </div>
+    </div>
+
+    <!-- git add -->
+    <div class="card">
+        <h2>2. git add .</h2>
+        <p>
+            Adds all changed files to the staging area.
+            <br><br>
+            Staging means you are preparing files to be committed.
+            Without staging, git commit will not include changes.
+        </p>
+        <div class="command-box">
+            <span id="cmd2">git add .</span>
+            <button onclick="copyCommand('cmd2')">Copy</button>
+        </div>
+    </div>
+
+    <!-- git commit -->
+    <div class="card">
+        <h2>3. git commit -m "message"</h2>
+        <p>
+            Saves your staged changes into Git history.
+            <br><br>
+            -m is used to add a commit message.
+            <br>
+            Always write meaningful messages explaining what changed.
+        </p>
+        <div class="command-box">
+            <span id="cmd3">git commit -m "your message"</span>
+            <button onclick="copyCommand('cmd3')">Copy</button>
+        </div>
+    </div>
+
+    <!-- git push -->
+    <div class="card">
+        <h2>4. git push origin main</h2>
+        <p>
+            Sends your committed changes to the remote repository (like GitHub).
+            <br><br>
+            origin → remote name  
+            main → branch name
+        </p>
+        <div class="command-box">
+            <span id="cmd4">git push origin main</span>
+            <button onclick="copyCommand('cmd4')">Copy</button>
+        </div>
+    </div>
+
+    <!-- git pull -->
+    <div class="card">
+        <h2>5. git pull origin main</h2>
+        <p>
+            Fetches latest changes from remote repository
+            and merges them into your local branch.
+            <br><br>
+            Always pull before pushing to avoid conflicts.
+        </p>
+        <div class="command-box">
+            <span id="cmd5">git pull origin main</span>
+            <button onclick="copyCommand('cmd5')">Copy</button>
+        </div>
+    </div>
+
+    <!-- git checkout -->
+    <div class="card">
+        <h2>6. git checkout -b branch_name</h2>
+        <p>
+            Creates a new branch and switches to it immediately.
+            <br><br>
+            -b → create new branch  
+            branch_name → your new branch name
+            <br><br>
+            Use branches to work on new features safely.
+        </p>
+        <div class="command-box">
+            <span id="cmd6">git checkout -b new_branch</span>
+            <button onclick="copyCommand('cmd6')">Copy</button>
+        </div>
+    </div>
+
+</div>
+
+<footer>
+    Created for Git Learning Documentation
+</footer>
+
+<script>
+    function copyCommand(id) {
+        const text = document.getElementById(id).innerText;
+        navigator.clipboard.writeText(text).then(() => {
+            alert("Command copied!");
+        });
+    }
+</script>
+
+</body>
+</html>
